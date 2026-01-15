@@ -1,0 +1,35 @@
+{
+  "name": "actra-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Actra - Sports Community Platform",
+  "workspaces": [
+    "mobile",
+    "web-admin",
+    "web-landing",
+    "packages/*"
+  ],
+  "scripts": {
+    "mobile": "yarn workspace @actra/mobile",
+    "web": "yarn workspace @actra/web-admin",
+    "landing": "yarn workspace web-landing",
+    "mobile:start": "yarn mobile start",
+    "mobile:ios": "yarn mobile ios",
+    "mobile:android": "yarn mobile android",
+    "web:dev": "yarn web dev",
+    "web:build": "yarn web build",
+    "landing:dev": "cd web-landing && npm run dev",
+    "landing:build": "cd web-landing && npm run build",
+    "supabase:start": "supabase start",
+    "supabase:stop": "supabase stop",
+    "supabase:migrate": "supabase db push",
+    "supabase:gen-types": "supabase gen types typescript --local > packages/shared/src/types/database.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
+

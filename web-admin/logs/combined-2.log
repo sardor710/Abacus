@@ -1,0 +1,272 @@
+2026-01-15T06:31:35:    ▲ Next.js 14.0.4
+2026-01-15T06:31:35:    - Local:        http://localhost:3001
+2026-01-15T06:31:35: 
+2026-01-15T06:31:36: Error: ENOENT: no such file or directory, open '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:36:     at async open (node:internal/fs/promises:639:25)
+2026-01-15T06:31:36:     at async Object.readFile (node:internal/fs/promises:1246:14)
+2026-01-15T06:31:36:     at async setupFsCheck (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-utils/filesystem.js:181:40)
+2026-01-15T06:31:36:     at async initialize (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-server.js:56:23)
+2026-01-15T06:31:36:     at async Server.<anonymous> (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/start-server.js:247:36) {
+2026-01-15T06:31:36:   errno: -2,
+2026-01-15T06:31:36:   code: 'ENOENT',
+2026-01-15T06:31:36:   syscall: 'open',
+2026-01-15T06:31:36:   path: '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:36: }
+2026-01-15T06:31:36:    ▲ Next.js 14.0.4
+2026-01-15T06:31:36:    - Local:        http://localhost:3001
+2026-01-15T06:31:36: 
+2026-01-15T06:31:37: Error: ENOENT: no such file or directory, open '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:37:     at async open (node:internal/fs/promises:639:25)
+2026-01-15T06:31:37:     at async Object.readFile (node:internal/fs/promises:1246:14)
+2026-01-15T06:31:37:     at async setupFsCheck (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-utils/filesystem.js:181:40)
+2026-01-15T06:31:37:     at async initialize (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-server.js:56:23)
+2026-01-15T06:31:37:     at async Server.<anonymous> (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/start-server.js:247:36) {
+2026-01-15T06:31:37:   errno: -2,
+2026-01-15T06:31:37:   code: 'ENOENT',
+2026-01-15T06:31:37:   syscall: 'open',
+2026-01-15T06:31:37:   path: '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:37: }
+2026-01-15T06:31:37:    ▲ Next.js 14.0.4
+2026-01-15T06:31:37:    - Local:        http://localhost:3001
+2026-01-15T06:31:37: 
+2026-01-15T06:31:38: Error: ENOENT: no such file or directory, open '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:38:     at async open (node:internal/fs/promises:639:25)
+2026-01-15T06:31:38:     at async Object.readFile (node:internal/fs/promises:1246:14)
+2026-01-15T06:31:38:     at async setupFsCheck (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-utils/filesystem.js:181:40)
+2026-01-15T06:31:38:     at async initialize (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-server.js:56:23)
+2026-01-15T06:31:38:     at async Server.<anonymous> (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/start-server.js:247:36) {
+2026-01-15T06:31:38:   errno: -2,
+2026-01-15T06:31:38:   code: 'ENOENT',
+2026-01-15T06:31:38:   syscall: 'open',
+2026-01-15T06:31:38:   path: '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:38: }
+2026-01-15T06:31:38:    ▲ Next.js 14.0.4
+2026-01-15T06:31:38:    - Local:        http://localhost:3001
+2026-01-15T06:31:38: 
+2026-01-15T06:31:39: Error: ENOENT: no such file or directory, open '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:39:     at async open (node:internal/fs/promises:639:25)
+2026-01-15T06:31:39:     at async Object.readFile (node:internal/fs/promises:1246:14)
+2026-01-15T06:31:39:     at async setupFsCheck (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-utils/filesystem.js:181:40)
+2026-01-15T06:31:39:     at async initialize (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-server.js:56:23)
+2026-01-15T06:31:39:     at async Server.<anonymous> (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/start-server.js:247:36) {
+2026-01-15T06:31:39:   errno: -2,
+2026-01-15T06:31:39:   code: 'ENOENT',
+2026-01-15T06:31:39:   syscall: 'open',
+2026-01-15T06:31:39:   path: '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:39: }
+2026-01-15T06:31:39:    ▲ Next.js 14.0.4
+2026-01-15T06:31:39:    - Local:        http://localhost:3001
+2026-01-15T06:31:39: 
+2026-01-15T06:31:39: Error: ENOENT: no such file or directory, open '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:39:     at async open (node:internal/fs/promises:639:25)
+2026-01-15T06:31:39:     at async Object.readFile (node:internal/fs/promises:1246:14)
+2026-01-15T06:31:39:     at async setupFsCheck (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-utils/filesystem.js:181:40)
+2026-01-15T06:31:39:     at async initialize (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-server.js:56:23)
+2026-01-15T06:31:39:     at async Server.<anonymous> (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/start-server.js:247:36) {
+2026-01-15T06:31:39:   errno: -2,
+2026-01-15T06:31:39:   code: 'ENOENT',
+2026-01-15T06:31:39:   syscall: 'open',
+2026-01-15T06:31:39:   path: '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:39: }
+2026-01-15T06:31:40:    ▲ Next.js 14.0.4
+2026-01-15T06:31:40:    - Local:        http://localhost:3001
+2026-01-15T06:31:40: 
+2026-01-15T06:31:40: Error: ENOENT: no such file or directory, open '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:40:     at async open (node:internal/fs/promises:639:25)
+2026-01-15T06:31:40:     at async Object.readFile (node:internal/fs/promises:1246:14)
+2026-01-15T06:31:40:     at async setupFsCheck (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-utils/filesystem.js:181:40)
+2026-01-15T06:31:40:     at async initialize (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-server.js:56:23)
+2026-01-15T06:31:40:     at async Server.<anonymous> (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/start-server.js:247:36) {
+2026-01-15T06:31:40:   errno: -2,
+2026-01-15T06:31:40:   code: 'ENOENT',
+2026-01-15T06:31:40:   syscall: 'open',
+2026-01-15T06:31:40:   path: '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:40: }
+2026-01-15T06:31:41:    ▲ Next.js 14.0.4
+2026-01-15T06:31:41:    - Local:        http://localhost:3001
+2026-01-15T06:31:41: 
+2026-01-15T06:31:41: Error: ENOENT: no such file or directory, open '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:41:     at async open (node:internal/fs/promises:639:25)
+2026-01-15T06:31:41:     at async Object.readFile (node:internal/fs/promises:1246:14)
+2026-01-15T06:31:41:     at async setupFsCheck (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-utils/filesystem.js:181:40)
+2026-01-15T06:31:41:     at async initialize (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-server.js:56:23)
+2026-01-15T06:31:41:     at async Server.<anonymous> (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/start-server.js:247:36) {
+2026-01-15T06:31:41:   errno: -2,
+2026-01-15T06:31:41:   code: 'ENOENT',
+2026-01-15T06:31:41:   syscall: 'open',
+2026-01-15T06:31:41:   path: '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:41: }
+2026-01-15T06:31:42:    ▲ Next.js 14.0.4
+2026-01-15T06:31:42:    - Local:        http://localhost:3001
+2026-01-15T06:31:42: 
+2026-01-15T06:31:42: Error: ENOENT: no such file or directory, open '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:42:     at async open (node:internal/fs/promises:639:25)
+2026-01-15T06:31:42:     at async Object.readFile (node:internal/fs/promises:1246:14)
+2026-01-15T06:31:42:     at async setupFsCheck (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-utils/filesystem.js:181:40)
+2026-01-15T06:31:42:     at async initialize (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-server.js:56:23)
+2026-01-15T06:31:42:     at async Server.<anonymous> (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/start-server.js:247:36) {
+2026-01-15T06:31:42:   errno: -2,
+2026-01-15T06:31:42:   code: 'ENOENT',
+2026-01-15T06:31:42:   syscall: 'open',
+2026-01-15T06:31:42:   path: '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:42: }
+2026-01-15T06:31:43:    ▲ Next.js 14.0.4
+2026-01-15T06:31:43:    - Local:        http://localhost:3001
+2026-01-15T06:31:43: 
+2026-01-15T06:31:43: Error: ENOENT: no such file or directory, open '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:43:     at async open (node:internal/fs/promises:639:25)
+2026-01-15T06:31:43:     at async Object.readFile (node:internal/fs/promises:1246:14)
+2026-01-15T06:31:43:     at async setupFsCheck (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-utils/filesystem.js:181:40)
+2026-01-15T06:31:43:     at async initialize (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-server.js:56:23)
+2026-01-15T06:31:43:     at async Server.<anonymous> (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/start-server.js:247:36) {
+2026-01-15T06:31:43:   errno: -2,
+2026-01-15T06:31:43:   code: 'ENOENT',
+2026-01-15T06:31:43:   syscall: 'open',
+2026-01-15T06:31:43:   path: '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:43: }
+2026-01-15T06:31:43:    ▲ Next.js 14.0.4
+2026-01-15T06:31:43:    - Local:        http://localhost:3001
+2026-01-15T06:31:43: 
+2026-01-15T06:31:44: Error: ENOENT: no such file or directory, open '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:44:     at async open (node:internal/fs/promises:639:25)
+2026-01-15T06:31:44:     at async Object.readFile (node:internal/fs/promises:1246:14)
+2026-01-15T06:31:44:     at async setupFsCheck (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-utils/filesystem.js:181:40)
+2026-01-15T06:31:44:     at async initialize (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-server.js:56:23)
+2026-01-15T06:31:44:     at async Server.<anonymous> (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/start-server.js:247:36) {
+2026-01-15T06:31:44:   errno: -2,
+2026-01-15T06:31:44:   code: 'ENOENT',
+2026-01-15T06:31:44:   syscall: 'open',
+2026-01-15T06:31:44:   path: '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:44: }
+2026-01-15T06:31:44:    ▲ Next.js 14.0.4
+2026-01-15T06:31:44:    - Local:        http://localhost:3001
+2026-01-15T06:31:44: 
+2026-01-15T06:31:45: Error: ENOENT: no such file or directory, open '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:45:     at async open (node:internal/fs/promises:639:25)
+2026-01-15T06:31:45:     at async Object.readFile (node:internal/fs/promises:1246:14)
+2026-01-15T06:31:45:     at async setupFsCheck (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-utils/filesystem.js:181:40)
+2026-01-15T06:31:45:     at async initialize (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-server.js:56:23)
+2026-01-15T06:31:45:     at async Server.<anonymous> (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/start-server.js:247:36) {
+2026-01-15T06:31:45:   errno: -2,
+2026-01-15T06:31:45:   code: 'ENOENT',
+2026-01-15T06:31:45:   syscall: 'open',
+2026-01-15T06:31:45:   path: '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:45: }
+2026-01-15T06:31:45:    ▲ Next.js 14.0.4
+2026-01-15T06:31:45:    - Local:        http://localhost:3001
+2026-01-15T06:31:45: 
+2026-01-15T06:31:45: Error: ENOENT: no such file or directory, open '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:45:     at async open (node:internal/fs/promises:639:25)
+2026-01-15T06:31:45:     at async Object.readFile (node:internal/fs/promises:1246:14)
+2026-01-15T06:31:45:     at async setupFsCheck (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-utils/filesystem.js:181:40)
+2026-01-15T06:31:45:     at async initialize (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-server.js:56:23)
+2026-01-15T06:31:45:     at async Server.<anonymous> (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/start-server.js:247:36) {
+2026-01-15T06:31:45:   errno: -2,
+2026-01-15T06:31:45:   code: 'ENOENT',
+2026-01-15T06:31:45:   syscall: 'open',
+2026-01-15T06:31:45:   path: '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:45: }
+2026-01-15T06:31:46:    ▲ Next.js 14.0.4
+2026-01-15T06:31:46:    - Local:        http://localhost:3001
+2026-01-15T06:31:46: 
+2026-01-15T06:31:46: Error: ENOENT: no such file or directory, open '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:46:     at async open (node:internal/fs/promises:639:25)
+2026-01-15T06:31:46:     at async Object.readFile (node:internal/fs/promises:1246:14)
+2026-01-15T06:31:46:     at async setupFsCheck (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-utils/filesystem.js:181:40)
+2026-01-15T06:31:46:     at async initialize (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-server.js:56:23)
+2026-01-15T06:31:46:     at async Server.<anonymous> (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/start-server.js:247:36) {
+2026-01-15T06:31:46:   errno: -2,
+2026-01-15T06:31:46:   code: 'ENOENT',
+2026-01-15T06:31:46:   syscall: 'open',
+2026-01-15T06:31:46:   path: '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:46: }
+2026-01-15T06:31:47:    ▲ Next.js 14.0.4
+2026-01-15T06:31:47:    - Local:        http://localhost:3001
+2026-01-15T06:31:47: 
+2026-01-15T06:31:47: Error: ENOENT: no such file or directory, open '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:47:     at async open (node:internal/fs/promises:639:25)
+2026-01-15T06:31:47:     at async Object.readFile (node:internal/fs/promises:1246:14)
+2026-01-15T06:31:47:     at async setupFsCheck (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-utils/filesystem.js:181:40)
+2026-01-15T06:31:47:     at async initialize (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-server.js:56:23)
+2026-01-15T06:31:47:     at async Server.<anonymous> (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/start-server.js:247:36) {
+2026-01-15T06:31:47:   errno: -2,
+2026-01-15T06:31:47:   code: 'ENOENT',
+2026-01-15T06:31:47:   syscall: 'open',
+2026-01-15T06:31:47:   path: '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:47: }
+2026-01-15T06:31:48:    ▲ Next.js 14.0.4
+2026-01-15T06:31:48:    - Local:        http://localhost:3001
+2026-01-15T06:31:48: 
+2026-01-15T06:31:48: Error: ENOENT: no such file or directory, open '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:48:     at async open (node:internal/fs/promises:639:25)
+2026-01-15T06:31:48:     at async Object.readFile (node:internal/fs/promises:1246:14)
+2026-01-15T06:31:48:     at async setupFsCheck (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-utils/filesystem.js:181:40)
+2026-01-15T06:31:48:     at async initialize (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-server.js:56:23)
+2026-01-15T06:31:48:     at async Server.<anonymous> (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/start-server.js:247:36) {
+2026-01-15T06:31:48:   errno: -2,
+2026-01-15T06:31:48:   code: 'ENOENT',
+2026-01-15T06:31:48:   syscall: 'open',
+2026-01-15T06:31:48:   path: '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:48: }
+2026-01-15T06:31:48:    ▲ Next.js 14.0.4
+2026-01-15T06:31:48:    - Local:        http://localhost:3001
+2026-01-15T06:31:48: 
+2026-01-15T06:31:49: Error: ENOENT: no such file or directory, open '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:49:     at async open (node:internal/fs/promises:639:25)
+2026-01-15T06:31:49:     at async Object.readFile (node:internal/fs/promises:1246:14)
+2026-01-15T06:31:49:     at async setupFsCheck (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-utils/filesystem.js:181:40)
+2026-01-15T06:31:49:     at async initialize (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-server.js:56:23)
+2026-01-15T06:31:49:     at async Server.<anonymous> (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/start-server.js:247:36) {
+2026-01-15T06:31:49:   errno: -2,
+2026-01-15T06:31:49:   code: 'ENOENT',
+2026-01-15T06:31:49:   syscall: 'open',
+2026-01-15T06:31:49:   path: '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:49: }
+2026-01-15T06:31:49:    ▲ Next.js 14.0.4
+2026-01-15T06:31:49:    - Local:        http://localhost:3001
+2026-01-15T06:31:49: 
+2026-01-15T06:31:49: Error: ENOENT: no such file or directory, open '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:49:     at async open (node:internal/fs/promises:639:25)
+2026-01-15T06:31:49:     at async Object.readFile (node:internal/fs/promises:1246:14)
+2026-01-15T06:31:49:     at async setupFsCheck (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-utils/filesystem.js:181:40)
+2026-01-15T06:31:49:     at async initialize (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-server.js:56:23)
+2026-01-15T06:31:49:     at async Server.<anonymous> (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/start-server.js:247:36) {
+2026-01-15T06:31:49:   errno: -2,
+2026-01-15T06:31:49:   code: 'ENOENT',
+2026-01-15T06:31:49:   syscall: 'open',
+2026-01-15T06:31:49:   path: '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:49: }
+2026-01-15T06:31:50:    ▲ Next.js 14.0.4
+2026-01-15T06:31:50:    - Local:        http://localhost:3001
+2026-01-15T06:31:50: 
+2026-01-15T06:31:50: Error: ENOENT: no such file or directory, open '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:50:     at async open (node:internal/fs/promises:639:25)
+2026-01-15T06:31:50:     at async Object.readFile (node:internal/fs/promises:1246:14)
+2026-01-15T06:31:50:     at async setupFsCheck (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-utils/filesystem.js:181:40)
+2026-01-15T06:31:50:     at async initialize (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/router-server.js:56:23)
+2026-01-15T06:31:50:     at async Server.<anonymous> (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/lib/start-server.js:247:36) {
+2026-01-15T06:31:50:   errno: -2,
+2026-01-15T06:31:50:   code: 'ENOENT',
+2026-01-15T06:31:50:   syscall: 'open',
+2026-01-15T06:31:50:   path: '/home/nick/projects/abacus/web-admin/.next/prerender-manifest.json'
+2026-01-15T06:31:50: }
+2026-01-15T06:31:58:    ▲ Next.js 14.0.4
+2026-01-15T06:31:58:    - Local:        http://localhost:3001
+2026-01-15T06:31:58: 
+2026-01-15T06:31:58:  ✓ Ready in 642ms
+2026-01-15T07:24:11: Missing `origin` header from a forwarded Server Actions request.
+2026-01-15T07:24:11: Error: Failed to find Server Action "x". This request might be from an older or newer deployment. Original error: Cannot read properties of undefined (reading 'workers')
+2026-01-15T07:24:11:     at ry (/home/nick/projects/abacus/web-admin/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:16:1644)
+2026-01-15T07:24:11:     at /home/nick/projects/abacus/web-admin/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:16:301
+2026-01-15T07:24:11:     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+2026-01-15T07:24:11:     at async rm (/home/nick/projects/abacus/web-admin/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:15:5703)
+2026-01-15T07:24:11:     at async rD (/home/nick/projects/abacus/web-admin/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:16:22546)
+2026-01-15T07:24:11:     at async doRender (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/base-server.js:1391:30)
+2026-01-15T07:24:11:     at async cacheEntry.responseCache.get.routeKind (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/base-server.js:1552:28)
+2026-01-15T07:24:11:     at async NextNodeServer.renderToResponseWithComponentsImpl (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/base-server.js:1460:28)
+2026-01-15T07:24:11:     at async NextNodeServer.renderPageComponent (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/base-server.js:1843:24)
+2026-01-15T07:24:11:     at async NextNodeServer.renderToResponseImpl (/home/nick/projects/abacus/web-admin/node_modules/next/dist/server/base-server.js:1881:32)
+2026-01-15T10:34:29:    ▲ Next.js 14.0.4
+2026-01-15T10:34:29:    - Local:        http://localhost:3001
+2026-01-15T10:34:29: 
+2026-01-15T10:34:30:  ✓ Ready in 1952ms
