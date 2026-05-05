@@ -1,31 +1,28 @@
 import { useState } from 'react';
-import { View, Text, TextInput, Pressable, useColorScheme, Alert, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { View, Text, TextInput, Pressable, Alert, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { Link, router } from 'expo-router';
-import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuthStore } from '../../lib/stores';
-import { COLORS } from '@actra/shared';
+
+const PRIMARY = '#2E6F40';
+const BG = '#FCF8F8';
+const TEXT_PRIMARY = '#1B3A26';
+const TEXT_SECONDARY = '#4A6B55';
+const INPUT_BG = '#FFFFFF';
+const INPUT_BORDER = '#D6DDD9';
 
 export default function SignInScreen() {
-  const { t } = useTranslation();
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === 'dark';
-  const { signIn, signInWithGoogle, isLoading, profile } = useAuthStore();
+  const { signIn, signInWithGoogle, isLoading } = useAuthStore();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
-  const textColor = isDark ? 'text-white' : 'text-gray-900';
-  const subtextColor = isDark ? 'text-gray-400' : 'text-gray-600';
-  const inputBg = isDark ? 'bg-gray-800' : 'bg-gray-100';
-  const borderColor = isDark ? 'border-gray-700' : 'border-gray-200';
-
   const handleSignIn = async () => {
     if (!email || !password) {
-      Alert.alert(t('errors.validation'));
+      Alert.alert('Validation', 'Please fill in all fields.');
       return;
     }
 
@@ -34,75 +31,94 @@ export default function SignInScreen() {
     const { error } = await signIn(email, password);
 
     if (error) {
-      Alert.alert(t('common.error'), t('auth.signInError'));
+      Alert.alert('Error', 'Failed to sign in. Please check your credentials.');
       return;
     }
 
     // Check if admin trying to use mobile
     const currentProfile = useAuthStore.getState().profile;
     if (currentProfile?.role === 'admin') {
-      Alert.alert(t('common.error'), t('auth.adminNotAllowed'));
+      Alert.alert('Error', 'Admin accounts cannot access the mobile app.');
       await useAuthStore.getState().signOut();
       return;
     }
 
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    router.replace('/');
+
+    // Route based on role — use replace to prevent back-navigation to auth
+    if (currentProfile?.role === 'owner') {
+      router.replace('/(owner)');
+    } else {
+      router.replace('/(athlete)');
+    }
   };
 
   const handleGoogleSignIn = async () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     const { error } = await signInWithGoogle();
     if (error) {
-      Alert.alert(t('common.error'), error.message);
+      Alert.alert('Error', error.message);
     }
   };
 
   return (
-    <SafeAreaView className="flex-1">
-      <KeyboardAvoidingView 
+    <SafeAreaView style={{ flex: 1, backgroundColor: BG }}>
+      <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        className="flex-1"
+        style={{ flex: 1 }}
       >
-        <ScrollView 
-          className="flex-1 px-6"
+        <ScrollView
+          style={{ flex: 1, paddingHorizontal: 24 }}
           contentContainerStyle={{ flexGrow: 1 }}
           keyboardShouldPersistTaps="handled"
         >
           {/* Header */}
-          <View className="pt-4 pb-8">
+          <View style={{ paddingTop: 16, paddingBottom: 32 }}>
             <Link href="/(auth)/welcome" asChild>
-              <Pressable className="w-10 h-10 rounded-full items-center justify-center -ml-2">
-                <Ionicons 
-                  name="arrow-back" 
-                  size={24} 
-                  color={isDark ? '#fff' : '#000'} 
-                />
+              <Pressable style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF', shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.08, shadowRadius: 4, elevation: 2, marginLeft: -4 }}>
+                <Ionicons name="arrow-back" size={22} color={TEXT_PRIMARY} />
               </Pressable>
             </Link>
           </View>
 
-          {/* Title */}
-          <View className="mb-8">
-            <Text className={`text-3xl font-bold ${textColor} mb-2`}>
-              {t('common.welcome')}! 👋
+          {/* Logo */}
+          <View style={{ alignItems: 'center', marginBottom: 32 }}>
+            <View style={{
+              width: 80, height: 80, borderRadius: 20,
+              backgroundColor: PRIMARY,
+              alignItems: 'center', justifyContent: 'center',
+              shadowColor: PRIMARY, shadowOffset: { width: 0, height: 4 },
+              shadowOpacity: 0.3, shadowRadius: 12, elevation: 6,
+              marginBottom: 16,
+            }}>
+              <Text style={{ fontSize: 40 }}>⚽</Text>
+            </View>
+            <Text style={{ fontSize: 28, fontWeight: '700', color: TEXT_PRIMARY, marginBottom: 6 }}>
+              Welcome Back
             </Text>
-            <Text className={`text-base ${subtextColor}`}>
-              {t('auth.signIn')}
+            <Text style={{ fontSize: 15, color: TEXT_SECONDARY }}>
+              Sign in to continue
             </Text>
           </View>
 
           {/* Form */}
-          <View className="space-y-4">
-            {/* Email Input */}
+          <View style={{ gap: 16 }}>
+            {/* Email */}
             <View>
-              <Text className={`text-sm font-medium ${subtextColor} mb-2`}>
-                {t('auth.email')}
+              <Text style={{ fontSize: 13, fontWeight: '600', color: TEXT_SECONDARY, marginBottom: 8 }}>
+                Email
               </Text>
               <TextInput
-                className={`${inputBg} rounded-xl px-4 py-4 text-base ${textColor}`}
+                style={{
+                  backgroundColor: INPUT_BG,
+                  borderRadius: 14, paddingHorizontal: 16, paddingVertical: 16,
+                  fontSize: 16, color: TEXT_PRIMARY,
+                  borderWidth: 1, borderColor: INPUT_BORDER,
+                  shadowColor: '#000', shadowOffset: { width: 0, height: 1 },
+                  shadowOpacity: 0.04, shadowRadius: 3, elevation: 1,
+                }}
                 placeholder="email@example.com"
-                placeholderTextColor={isDark ? '#6B7280' : '#9CA3AF'}
+                placeholderTextColor="#A0AFA6"
                 value={email}
                 onChangeText={setEmail}
                 keyboardType="email-address"
@@ -111,85 +127,102 @@ export default function SignInScreen() {
               />
             </View>
 
-            {/* Password Input */}
+            {/* Password */}
             <View>
-              <Text className={`text-sm font-medium ${subtextColor} mb-2`}>
-                {t('auth.password')}
+              <Text style={{ fontSize: 13, fontWeight: '600', color: TEXT_SECONDARY, marginBottom: 8 }}>
+                Password
               </Text>
-              <View className={`${inputBg} rounded-xl flex-row items-center`}>
+              <View style={{
+                backgroundColor: INPUT_BG, borderRadius: 14,
+                flexDirection: 'row', alignItems: 'center',
+                borderWidth: 1, borderColor: INPUT_BORDER,
+                shadowColor: '#000', shadowOffset: { width: 0, height: 1 },
+                shadowOpacity: 0.04, shadowRadius: 3, elevation: 1,
+              }}>
                 <TextInput
-                  className={`flex-1 px-4 py-4 text-base ${textColor}`}
+                  style={{
+                    flex: 1, paddingHorizontal: 16, paddingVertical: 16,
+                    fontSize: 16, color: TEXT_PRIMARY,
+                  }}
                   placeholder="••••••••"
-                  placeholderTextColor={isDark ? '#6B7280' : '#9CA3AF'}
+                  placeholderTextColor="#A0AFA6"
                   value={password}
                   onChangeText={setPassword}
                   secureTextEntry={!showPassword}
                   autoComplete="password"
                 />
-                <Pressable 
-                  className="px-4"
-                  onPress={() => setShowPassword(!showPassword)}
-                >
-                  <Ionicons 
-                    name={showPassword ? 'eye-off' : 'eye'} 
-                    size={20} 
-                    color={isDark ? '#9CA3AF' : '#6B7280'} 
-                  />
+                <Pressable style={{ paddingHorizontal: 16 }} onPress={() => setShowPassword(!showPassword)}>
+                  <Ionicons name={showPassword ? 'eye-off' : 'eye'} size={20} color="#A0AFA6" />
                 </Pressable>
               </View>
             </View>
 
             {/* Forgot Password */}
             <Link href="/(auth)/forgot-password" asChild>
-              <Pressable className="self-end">
-                <Text className="text-primary font-medium">
-                  {t('auth.forgotPassword')}
+              <Pressable style={{ alignSelf: 'flex-end' }}>
+                <Text style={{ color: PRIMARY, fontWeight: '600', fontSize: 14 }}>
+                  Forgot Password?
                 </Text>
               </Pressable>
             </Link>
           </View>
 
           {/* Sign In Button */}
-          <View className="mt-8 space-y-4">
-            <Pressable 
-              className={`w-full py-4 bg-primary rounded-2xl items-center ${isLoading ? 'opacity-50' : 'active:opacity-80'}`}
+          <View style={{ marginTop: 32, gap: 16 }}>
+            <Pressable
+              style={{
+                width: '100%', paddingVertical: 16,
+                backgroundColor: PRIMARY, borderRadius: 14,
+                alignItems: 'center',
+                opacity: isLoading ? 0.6 : 1,
+                shadowColor: PRIMARY, shadowOffset: { width: 0, height: 4 },
+                shadowOpacity: 0.3, shadowRadius: 8, elevation: 4,
+              }}
               onPress={handleSignIn}
               disabled={isLoading}
             >
-              <Text className="text-white text-lg font-semibold">
-                {isLoading ? t('common.loading') : t('auth.signIn')}
+              <Text style={{ color: '#FFFFFF', fontSize: 17, fontWeight: '600' }}>
+                {isLoading ? 'Signing In...' : 'Sign In'}
               </Text>
             </Pressable>
 
             {/* Divider */}
-            <View className="flex-row items-center py-4">
-              <View className={`flex-1 h-px ${borderColor}`} />
-              <Text className={`mx-4 ${subtextColor}`}>{t('common.or')}</Text>
-              <View className={`flex-1 h-px ${borderColor}`} />
+            <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8 }}>
+              <View style={{ flex: 1, height: 1, backgroundColor: INPUT_BORDER }} />
+              <Text style={{ marginHorizontal: 16, color: TEXT_SECONDARY, fontSize: 14 }}>or</Text>
+              <View style={{ flex: 1, height: 1, backgroundColor: INPUT_BORDER }} />
             </View>
 
             {/* Google Sign In */}
-            <Pressable 
-              className={`w-full py-4 rounded-2xl items-center flex-row justify-center border ${borderColor} active:opacity-80`}
+            <Pressable
+              style={{
+                width: '100%', paddingVertical: 16,
+                borderRadius: 14, alignItems: 'center',
+                flexDirection: 'row', justifyContent: 'center',
+                backgroundColor: INPUT_BG,
+                borderWidth: 1, borderColor: INPUT_BORDER,
+                shadowColor: '#000', shadowOffset: { width: 0, height: 1 },
+                shadowOpacity: 0.04, shadowRadius: 3, elevation: 1,
+              }}
               onPress={handleGoogleSignIn}
             >
-              <Text className="text-2xl mr-3">🔵</Text>
-              <Text className={`text-base font-medium ${textColor}`}>
-                {t('auth.continueWithGoogle')}
+              <Text style={{ fontSize: 20, marginRight: 12 }}>🔵</Text>
+              <Text style={{ fontSize: 16, fontWeight: '500', color: TEXT_PRIMARY }}>
+                Continue with Google
               </Text>
             </Pressable>
           </View>
 
           {/* Sign Up Link */}
-          <View className="flex-1 justify-end pb-8">
-            <View className="flex-row justify-center items-center">
-              <Text className={subtextColor}>
-                {t('auth.dontHaveAccount')}{' '}
+          <View style={{ flex: 1, justifyContent: 'flex-end', paddingBottom: 32 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center' }}>
+              <Text style={{ color: TEXT_SECONDARY, fontSize: 15 }}>
+                Don't have an account?{' '}
               </Text>
               <Link href="/(auth)/sign-up" asChild>
                 <Pressable>
-                  <Text className="text-primary font-semibold">
-                    {t('auth.signUp')}
+                  <Text style={{ color: PRIMARY, fontWeight: '600', fontSize: 15 }}>
+                    Sign Up
                   </Text>
                 </Pressable>
               </Link>
@@ -200,13 +233,3 @@ export default function SignInScreen() {
     </SafeAreaView>
   );
 }
-
-
-
-
-
-
-
-
-
-

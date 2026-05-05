@@ -1,18 +1,13 @@
 import { Stack } from 'expo-router';
-import { useColorScheme } from 'react-native';
-import { COLORS } from '@actra/shared';
+
+const BG = '#FCF8F8';
 
 export default function AuthLayout() {
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === 'dark';
-
   return (
     <Stack
       screenOptions={{
         headerShown: false,
-        contentStyle: {
-          backgroundColor: isDark ? COLORS.background.dark : COLORS.background.light,
-        },
+        contentStyle: { backgroundColor: BG },
         animation: 'slide_from_right',
       }}
     >
@@ -24,13 +19,3 @@ export default function AuthLayout() {
     </Stack>
   );
 }
-
-
-
-
-
-
-
-
-
-

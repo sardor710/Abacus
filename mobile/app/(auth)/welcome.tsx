@@ -1,65 +1,70 @@
-import { View, Text, Pressable, useColorScheme } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import { Link } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-export default function WelcomeScreen() {
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === 'dark';
+const PRIMARY = '#2E6F40';
+const BG = '#FCF8F8';
+const TEXT_PRIMARY = '#1B3A26';
+const TEXT_SECONDARY = '#4A6B55';
 
+export default function WelcomeScreen() {
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: isDark ? '#000' : '#F5F5F7' }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: BG }}>
       <View style={{ flex: 1, paddingHorizontal: 24 }}>
         {/* Hero Section */}
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-          {/* Logo/Brand */}
-          <View style={{ 
-            width: 96, 
-            height: 96, 
-            borderRadius: 24, 
-            backgroundColor: '#007AFF', 
-            alignItems: 'center', 
-            justifyContent: 'center', 
-            marginBottom: 24 
+          {/* Logo */}
+          <View style={{
+            width: 100, height: 100, borderRadius: 28,
+            backgroundColor: PRIMARY,
+            alignItems: 'center', justifyContent: 'center',
+            marginBottom: 28,
+            shadowColor: PRIMARY,
+            shadowOffset: { width: 0, height: 6 },
+            shadowOpacity: 0.35,
+            shadowRadius: 16,
+            elevation: 8,
           }}>
-            <Text style={{ fontSize: 48 }}>⚽</Text>
+            <Text style={{ fontSize: 52 }}>⚽</Text>
           </View>
 
-          <Text style={{ 
-            fontSize: 36, 
-            fontWeight: 'bold', 
-            color: isDark ? '#FFF' : '#111',
-            textAlign: 'center',
-            marginBottom: 8
+          <Text style={{
+            fontSize: 38, fontWeight: '800',
+            color: TEXT_PRIMARY,
+            textAlign: 'center', marginBottom: 8,
+            letterSpacing: -0.5,
           }}>
             Actra
           </Text>
-          
-          <Text style={{ 
-            fontSize: 18, 
-            color: isDark ? '#AAA' : '#666',
-            textAlign: 'center',
-            marginBottom: 32
+
+          <Text style={{
+            fontSize: 17, color: TEXT_SECONDARY,
+            textAlign: 'center', marginBottom: 40,
+            letterSpacing: 0.3,
           }}>
             Book. Play. Connect.
           </Text>
 
           {/* Feature highlights */}
-          <View style={{ width: '100%', gap: 16, marginBottom: 32 }}>
-            <FeatureItem icon="🏟️" title="Find Nearby Venues" isDark={isDark} />
-            <FeatureItem icon="🤝" title="Join Matches" isDark={isDark} />
-            <FeatureItem icon="📅" title="Easy Booking" isDark={isDark} />
+          <View style={{ width: '100%', gap: 12, marginBottom: 32 }}>
+            <FeatureItem icon="🏟️" title="Find Nearby Venues" />
+            <FeatureItem icon="🤝" title="Join Matches" />
+            <FeatureItem icon="📅" title="Easy Booking" />
           </View>
         </View>
 
         {/* Auth Buttons */}
-        <View style={{ paddingBottom: 32, gap: 16 }}>
+        <View style={{ paddingBottom: 36, gap: 14 }}>
           <Link href="/(auth)/sign-in" asChild>
-            <Pressable style={{ 
-              width: '100%', 
-              paddingVertical: 16, 
-              backgroundColor: '#007AFF', 
-              borderRadius: 16, 
-              alignItems: 'center' 
+            <Pressable style={{
+              width: '100%', paddingVertical: 17,
+              backgroundColor: PRIMARY, borderRadius: 16,
+              alignItems: 'center',
+              shadowColor: PRIMARY,
+              shadowOffset: { width: 0, height: 4 },
+              shadowOpacity: 0.3,
+              shadowRadius: 10,
+              elevation: 5,
             }}>
               <Text style={{ color: '#FFF', fontSize: 18, fontWeight: '600' }}>
                 Sign In
@@ -68,15 +73,18 @@ export default function WelcomeScreen() {
           </Link>
 
           <Link href="/(auth)/sign-up" asChild>
-            <Pressable style={{ 
-              width: '100%', 
-              paddingVertical: 16, 
-              borderRadius: 16, 
-              alignItems: 'center',
-              borderWidth: 2,
-              borderColor: '#007AFF',
+            <Pressable style={{
+              width: '100%', paddingVertical: 17,
+              borderRadius: 16, alignItems: 'center',
+              borderWidth: 2, borderColor: PRIMARY,
+              backgroundColor: '#FFFFFF',
+              shadowColor: '#000',
+              shadowOffset: { width: 0, height: 2 },
+              shadowOpacity: 0.06,
+              shadowRadius: 6,
+              elevation: 2,
             }}>
-              <Text style={{ color: '#007AFF', fontSize: 18, fontWeight: '600' }}>
+              <Text style={{ color: PRIMARY, fontSize: 18, fontWeight: '600' }}>
                 Sign Up
               </Text>
             </Pressable>
@@ -87,27 +95,27 @@ export default function WelcomeScreen() {
   );
 }
 
-function FeatureItem({ icon, title, isDark }: { icon: string; title: string; isDark: boolean }) {
+function FeatureItem({ icon, title }: { icon: string; title: string }) {
   return (
-    <View style={{ 
-      flexDirection: 'row', 
-      alignItems: 'center', 
-      padding: 16, 
-      borderRadius: 12, 
-      backgroundColor: isDark ? '#1C1C1E' : '#FFF' 
+    <View style={{
+      flexDirection: 'row', alignItems: 'center',
+      padding: 16, borderRadius: 14,
+      backgroundColor: '#FFFFFF',
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.06,
+      shadowRadius: 8,
+      elevation: 2,
     }}>
-      <View style={{ 
-        width: 48, 
-        height: 48, 
-        borderRadius: 24, 
-        backgroundColor: 'rgba(0,122,255,0.1)', 
-        alignItems: 'center', 
-        justifyContent: 'center', 
-        marginRight: 16 
+      <View style={{
+        width: 48, height: 48, borderRadius: 14,
+        backgroundColor: 'rgba(46,111,64,0.1)',
+        alignItems: 'center', justifyContent: 'center',
+        marginRight: 16,
       }}>
         <Text style={{ fontSize: 24 }}>{icon}</Text>
       </View>
-      <Text style={{ fontSize: 16, fontWeight: '500', color: isDark ? '#FFF' : '#111' }}>
+      <Text style={{ fontSize: 16, fontWeight: '600', color: TEXT_PRIMARY }}>
         {title}
       </Text>
     </View>

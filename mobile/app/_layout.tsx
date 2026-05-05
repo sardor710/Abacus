@@ -3,85 +3,52 @@ import { useEffect, useState } from 'react';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { useColorScheme, View, ActivityIndicator, Text } from 'react-native';
+import { View, ActivityIndicator } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 import { queryClient } from '../lib/query';
+import { useAuthStore } from '../lib/stores';
 
 // Prevent splash screen from auto-hiding
 SplashScreen.preventAutoHideAsync();
 
-// Define colors locally to avoid import issues
-const COLORS = {
-  primary: '#007AFF',
-  background: {
-    light: '#F5F5F7',
-    dark: '#000000',
-  },
-};
+const BG_COLOR = '#FCF8F8';
+const PRIMARY = '#2E6F40';
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === 'dark';
-  const [isReady, setIsReady] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [appReady, setAppReady] = useState(false);
+  const initialize = useAuthStore((s) => s.initialize);
+  const isInitialized = useAuthStore((s) => s.isInitialized);
 
   useEffect(() => {
-    async function init() {
+    async function boot() {
       try {
-        // Simple initialization without complex imports
-        await new Promise(resolve => setTimeout(resolve, 500));
-        setIsReady(true);
+        // Initialize auth store (restores session from SecureStore)
+        await initialize();
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Unknown error');
+        console.error('Boot error:', err);
       } finally {
+        setAppReady(true);
         await SplashScreen.hideAsync();
       }
     }
-    init();
+    boot();
   }, []);
 
-  if (error) {
+  if (!appReady || !isInitialized) {
     return (
-      <View
-        style={{
-          flex: 1,
-          justifyContent: 'center',
-          alignItems: 'center',
-          backgroundColor: isDark ? COLORS.background.dark : COLORS.background.light,
-          padding: 20,
-        }}
-      >
-        <Text style={{ color: 'red', fontSize: 16, textAlign: 'center' }}>
-          Error: {error}
-        </Text>
-      </View>
-    );
-  }
-
-  if (!isReady) {
-    return (
-      <View
-        style={{
-          flex: 1,
-          justifyContent: 'center',
-          alignItems: 'center',
-          backgroundColor: isDark ? COLORS.background.dark : COLORS.background.light,
-        }}
-      >
-        <ActivityIndicator size="large" color={COLORS.primary} />
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: BG_COLOR }}>
+        <ActivityIndicator size="large" color={PRIMARY} />
       </View>
     );
   }
 
   return (
     <QueryClientProvider client={queryClient}>
-      <StatusBar style={isDark ? 'light' : 'dark'} />
+      <StatusBar style="dark" />
       <Stack
         screenOptions={{
           headerShown: false,
-          contentStyle: {
-            backgroundColor: isDark ? COLORS.background.dark : COLORS.background.light,
-          },
+          contentStyle: { backgroundColor: BG_COLOR },
         }}
       >
         <Stack.Screen name="(auth)" options={{ headerShown: false }} />

@@ -12,18 +12,6 @@ const nextConfig = {
       },
     ],
   },
-  // Skip static export for error pages
-  generateBuildId: async () => {
-    return 'build-' + Date.now()
-  },
 }
 
 module.exports = nextConfig
-
-
-
-
-
-
-
-

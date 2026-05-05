@@ -1,4 +1,4 @@
-import 'react-native-url-polyfill/dist/polyfill';
+import 'react-native-url-polyfill/auto';
 import { createClient } from '@supabase/supabase-js';
 import * as SecureStore from 'expo-secure-store';
 import { Database } from '@actra/shared';
@@ -86,6 +86,7 @@ export function getPublicUrl(bucket: string, path: string): string {
   } = supabase.storage.from(bucket).getPublicUrl(path);
   return publicUrl;
 }
+
 
 
 

@@ -26,11 +26,11 @@
     "supabase:gen-types": "supabase gen types typescript --local > packages/shared/src/types/database.ts"
   },
   "devDependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "typescript": "^5.3.3"
   },
   "engines": {
     "node": ">=18.0.0"
   }
 }
-
-

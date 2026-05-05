@@ -7,9 +7,9 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#007AFF',
-          dark: '#0056B3',
-          light: '#4DA3FF',
+          DEFAULT: '#2E6F40',
+          dark: '#1B3A26',
+          light: '#4A9D5E',
         },
         secondary: {
           DEFAULT: '#34C759',
@@ -21,7 +21,7 @@ module.exports = {
           dark: '#1C1C1E',
         },
         background: {
-          light: '#F5F5F7',
+          light: '#FCF8F8',
           dark: '#000000',
         },
       },

@@ -2,14 +2,14 @@ import type { SportType, SkillLevel, DayOfWeek } from './types/database'
 
 // App Theme Colors
 export const COLORS = {
-  primary: '#007AFF',
-  primaryDark: '#0056B3',
-  primaryLight: '#4DA3FF',
+  primary: '#2E6F40',
+  primaryDark: '#1B3A26',
+  primaryLight: '#4A9D5E',
   secondary: '#34C759',
   secondaryDark: '#248A3D',
   secondaryLight: '#6DD58C',
   background: {
-    light: '#F5F5F7',
+    light: '#FCF8F8',
     dark: '#000000',
   },
   surface: {
@@ -115,6 +115,7 @@ export const APP_CONFIG = {
   termsUrl: 'https://actra.app/terms',
   privacyUrl: 'https://actra.app/privacy',
 } as const
+
 
 
 
