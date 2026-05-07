@@ -26,6 +26,7 @@ const PAGE_SIZE = 10
 
 export default function AdminVenuesPage() {
   const [venues, setVenues] = useState<VenueWithOwner[]>([])
+  const [users, setUsers] = useState<Profile[]>([])
   const [loading, setLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState<string>('all')
@@ -47,7 +48,16 @@ export default function AdminVenuesPage() {
 
   useEffect(() => {
     fetchVenues()
+    fetchUsers()
   }, [statusFilter, page])
+
+  const fetchUsers = async () => {
+    const { data } = await supabase
+      .from('profiles')
+      .select('id, full_name, role')
+      .in('role', ['owner', 'admin'])
+    if (data) setUsers(data as Profile[])
+  }
 
   const fetchVenues = async () => {
     setLoading(true)
@@ -74,6 +84,10 @@ export default function AdminVenuesPage() {
 
   const handleCreateVenue = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (!newVenue.manager_id) {
+      toast.error('Please select a venue owner')
+      return
+    }
     setIsSubmitting(true)
     try {
       const res = await fetch('/api/venues', {
@@ -188,6 +202,21 @@ export default function AdminVenuesPage() {
               <div className="space-y-2">
                 <label className="text-sm font-medium">Hourly Rate (UZS/USD)</label>
                 <Input required type="number" value={newVenue.base_price} onChange={(e) => setNewVenue({...newVenue, base_price: e.target.value})} placeholder="e.g. 50000" />
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Venue Owner</label>
+                <Select value={newVenue.manager_id} onValueChange={(v) => setNewVenue({...newVenue, manager_id: v})}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select owner" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {users.map(user => (
+                      <SelectItem key={user.id} value={user.id}>
+                        {user.full_name} ({user.role})
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
               <div className="col-span-1 md:col-span-2 pt-2">
                 <Button type="submit" disabled={isSubmitting}>

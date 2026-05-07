@@ -14,13 +14,28 @@ import {
   Trophy,
   Plus,
   X,
+  BarChart3,
+  Users,
+  CheckCircle2,
+  Wrench,
+  Megaphone,
 } from 'lucide-react'
 
-const navigation = [
+const mainNav = [
   { name: 'Dashboard', href: '/owner/dashboard', icon: LayoutDashboard },
+  { name: 'Analytics', href: '/owner/analytics', icon: BarChart3 },
+]
+
+const managementNav = [
   { name: 'Bookings', href: '/owner/bookings', icon: Calendar },
   { name: 'My Venues', href: '/owner/venues', icon: Building2 },
   { name: 'Events', href: '/owner/events', icon: Trophy },
+  { name: 'Staff', href: '/owner/staff', icon: Users },
+]
+
+const toolsNav = [
+  { name: 'Quick Check-in', href: '/owner/tools/check-in', icon: CheckCircle2 },
+  { name: 'Broadcast', href: '/owner/tools/broadcast', icon: Megaphone },
   { name: 'Settings', href: '/owner/settings', icon: Settings },
 ]
 
@@ -42,6 +57,33 @@ export function SidebarOwner({ isOpen, onClose }: SidebarOwnerProps) {
   const handleNavClick = () => {
     onClose?.()
   }
+
+  const renderNavGroup = (title: string, items: typeof mainNav) => (
+    <div className="space-y-1 py-2">
+      <h3 className="px-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+        {title}
+      </h3>
+      {items.map((item) => {
+        const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`)
+        return (
+          <Link
+            key={item.name}
+            href={item.href}
+            onClick={handleNavClick}
+            className={cn(
+              'flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200',
+              isActive
+                ? 'bg-primary text-primary-foreground shadow-md shadow-primary/20'
+                : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
+            )}
+          >
+            <item.icon className="h-5 w-5 shrink-0" />
+            {item.name}
+          </Link>
+        )
+      })}
+    </div>
+  )
 
   return (
     <>
@@ -77,26 +119,10 @@ export function SidebarOwner({ isOpen, onClose }: SidebarOwnerProps) {
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 space-y-1 p-4 overflow-y-auto">
-          {navigation.map((item) => {
-            const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`)
-            return (
-              <Link
-                key={item.name}
-                href={item.href}
-                onClick={handleNavClick}
-                className={cn(
-                  'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200',
-                  isActive
-                    ? 'bg-primary text-primary-foreground shadow-md shadow-primary/20'
-                    : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
-                )}
-              >
-                <item.icon className="h-5 w-5 shrink-0" />
-                {item.name}
-              </Link>
-            )
-          })}
+        <nav className="flex-1 p-4 overflow-y-auto space-y-4">
+          {renderNavGroup('Main', mainNav)}
+          {renderNavGroup('Management', managementNav)}
+          {renderNavGroup('Tools', toolsNav)}
         </nav>
 
         {/* Footer */}

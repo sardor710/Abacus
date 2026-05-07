@@ -1,3 +1,11 @@
+/**
+ * Abacus (Actra) Database Types
+ * 
+ * This file defines the core TypeScript interfaces and types that represent the Supabase 
+ * database schema for the Abacus sports platform. It includes definitions for users, 
+ * venues, bookings, matches, and other essential entities.
+ */
+
 export type Json =
   | string
   | number
@@ -6,6 +14,9 @@ export type Json =
   | { [key: string]: Json | undefined }
   | Json[]
 
+/**
+ * User roles within the Abacus platform
+ */
 export type UserRole = 'athlete' | 'owner' | 'admin'
 export type SkillLevel = 'beginner' | 'intermediate' | 'advanced' | 'professional'
 export type SportType = 'football' | 'basketball' | 'tennis' | 'volleyball' | 'badminton' | 'table_tennis' | 'swimming' | 'gym' | 'other'
@@ -15,6 +26,9 @@ export type PaymentStatus = 'pending' | 'paid' | 'refunded' | 'pay_on_arrival'
 export type VenueStatus = 'pending' | 'approved' | 'rejected' | 'suspended'
 export type DayOfWeek = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday'
 
+/**
+ * Main Database Schema Definition
+ */
 export interface Database {
   public: {
     Tables: {
@@ -587,7 +601,9 @@ export interface Database {
   }
 }
 
-// Convenience types
+/**
+ * Convenience types for database rows, inserts, and updates
+ */
 export type Profile = Database['public']['Tables']['profiles']['Row']
 export type ProfileInsert = Database['public']['Tables']['profiles']['Insert']
 export type ProfileUpdate = Database['public']['Tables']['profiles']['Update']
@@ -621,7 +637,9 @@ export type ChatMessage = Database['public']['Tables']['chat_messages']['Row']
 export type Favorite = Database['public']['Tables']['favorites']['Row']
 export type Review = Database['public']['Tables']['reviews']['Row']
 
-// Extended types with relations
+/**
+ * Extended types including joined relations for UI consumption
+ */
 export interface VenueWithCourts extends Venue {
   courts: Court[]
 }

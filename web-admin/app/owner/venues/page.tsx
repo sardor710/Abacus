@@ -28,10 +28,29 @@ export default function OwnerVenuesPage() {
       return
     }
 
+    const { data: staffRecords, error: staffError } = await supabase
+      .from('venue_staff')
+      .select('venue_id')
+      .eq('user_id', user.id)
+
+    if (staffError) {
+      toast.error('Failed to load venues')
+      setLoading(false)
+      return
+    }
+
+    const venueIds = staffRecords?.map((r: any) => r.venue_id) || []
+    
+    if (venueIds.length === 0) {
+      setVenues([])
+      setLoading(false)
+      return
+    }
+
     const { data, error } = await supabase
       .from('venues')
       .select('*')
-      .eq('owner_id', user.id)
+      .in('id', venueIds)
       .order('created_at', { ascending: false })
 
     if (error) {

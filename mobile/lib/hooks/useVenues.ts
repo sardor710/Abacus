@@ -59,10 +59,21 @@ export function useMyVenues() {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return [];
 
+      // First get venue IDs where the user is staff
+      const { data: staffRecords, error: staffError } = await supabase
+        .from('venue_staff')
+        .select('venue_id')
+        .eq('user_id', user.id);
+
+      if (staffError) throw staffError;
+      
+      const venueIds = staffRecords?.map(r => r.venue_id) || [];
+      if (venueIds.length === 0) return [];
+
       const { data, error } = await supabase
         .from('venues')
         .select('*')
-        .eq('owner_id', user.id)
+        .in('id', venueIds)
         .order('created_at', { ascending: false });
 
       if (error) throw error;

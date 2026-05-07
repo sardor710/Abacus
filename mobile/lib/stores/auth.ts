@@ -1,8 +1,19 @@
+/**
+ * Abacus (Actra) Authentication Store
+ * 
+ * This file defines the Zustand store for managing authentication state in the mobile app.
+ * It handles user sessions, profile data, and provides actions for signing in, 
+ * signing up, and managing the user's profile.
+ */
+
 import { create } from 'zustand';
 import { User, Session } from '@supabase/supabase-js';
 import { Profile } from '@actra/shared';
 import { supabase } from '../supabase';
 
+/**
+ * Interface representing the authentication state and available actions.
+ */
 interface AuthState {
   user: User | null;
   session: Session | null;
@@ -24,6 +35,9 @@ interface AuthState {
   updateProfile: (updates: Partial<Profile>) => Promise<{ error: Error | null }>;
 }
 
+/**
+ * Zustand store for authentication logic.
+ */
 export const useAuthStore = create<AuthState>((set, get) => ({
   user: null,
   session: null,
@@ -36,6 +50,10 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   setProfile: (profile) => set({ profile }),
   setLoading: (isLoading) => set({ isLoading }),
 
+  /**
+   * Initializes the auth store by checking for an existing session
+   * and setting up a listener for auth state changes.
+   */
   initialize: async () => {
     try {
       set({ isLoading: true });
@@ -48,7 +66,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         await get().fetchProfile();
       }
 
-      // Listen for auth changes
+      // Listen for auth changes (sign in, sign out, etc.)
       supabase.auth.onAuthStateChange(async (event, session) => {
         set({ user: session?.user ?? null, session });
         
@@ -65,6 +83,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     }
   },
 
+  /**
+   * Signs in a user with email and password.
+   */
   signIn: async (email, password) => {
     try {
       set({ isLoading: true });
@@ -87,6 +108,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     }
   },
 
+  /**
+   * Registers a new user and creates their profile.
+   */
   signUp: async (email, password, fullName) => {
     try {
       set({ isLoading: true });
@@ -115,6 +139,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     }
   },
 
+  /**
+   * Initiates Google OAuth sign-in.
+   */
   signInWithGoogle: async () => {
     try {
       set({ isLoading: true });
@@ -136,6 +163,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     }
   },
 
+  /**
+   * Signs out the current user and clears the store.
+   */
   signOut: async () => {
     try {
       set({ isLoading: true });
@@ -148,6 +178,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     }
   },
 
+  /**
+   * Fetches the user's profile data from the 'profiles' table.
+   */
   fetchProfile: async () => {
     const { user } = get();
     if (!user) return;
@@ -167,6 +200,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     }
   },
 
+  /**
+   * Updates the current user's profile information.
+   */
   updateProfile: async (updates) => {
     const { user } = get();
     if (!user) return { error: new Error('Not authenticated') };
@@ -188,14 +224,3 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     }
   },
 }));
-
-
-
-
-
-
-
-
-
-
-

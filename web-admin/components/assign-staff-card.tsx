@@ -18,13 +18,21 @@ export function AssignStaffCard() {
 
   useEffect(() => {
     async function fetchData() {
-      const [{ data: venuesData }, { data: usersData }] = await Promise.all([
-        supabase.from('venues').select('id, name'),
-        supabase.from('profiles').select('id, full_name, email').limit(100) // limiting for perf
-      ])
-      
-      if (venuesData) setVenues(venuesData)
-      if (usersData) setUsers(usersData)
+      try {
+        const [{ data: venuesData, error: venuesError }, { data: usersData, error: usersError }] = await Promise.all([
+          supabase.from('venues').select('id, name').order('name'),
+          supabase.from('profiles').select('id, full_name, role').order('full_name').limit(100)
+        ])
+        
+        if (venuesError) throw venuesError
+        if (usersError) throw usersError
+
+        if (venuesData) setVenues(venuesData)
+        if (usersData) setUsers(usersData)
+      } catch (err: any) {
+        console.error('Error fetching assignment data:', err)
+        toast.error('Failed to load users or venues')
+      }
     }
     fetchData()
   }, [])
@@ -87,7 +95,12 @@ export function AssignStaffCard() {
               </SelectTrigger>
               <SelectContent>
                 {users.map(u => (
-                  <SelectItem key={u.id} value={u.id}>{u.full_name || u.email || 'Unknown User'}</SelectItem>
+                  <SelectItem key={u.id} value={u.id}>
+                    <div className="flex flex-col">
+                      <span>{u.full_name || 'No Name (' + u.id.substring(0, 8) + '...)'}</span>
+                      <span className="text-xs text-muted-foreground capitalize">{u.role}</span>
+                    </div>
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>

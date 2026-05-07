@@ -28,10 +28,20 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
     }
 
-    // Update venue's owner_id
-    const { data, error } = await (supabase.from('venues') as any)
+    // Update venue's owner_id (for backward compatibility/primary owner)
+    await (supabase.from('venues') as any)
       .update({ owner_id: user_id })
       .eq('id', venue_id)
+
+    // Insert into venue_staff for multi-owner support
+    const { data, error } = await (supabase.from('venue_staff') as any)
+      .upsert({ 
+        venue_id: venue_id, 
+        user_id: user_id,
+        role: 'owner' 
+      }, {
+        onConflict: 'venue_id,user_id'
+      })
       .select()
       .single()
 
