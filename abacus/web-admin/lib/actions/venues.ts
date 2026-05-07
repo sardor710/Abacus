@@ -86,7 +86,7 @@ export async function updateVenueAction(venueId: string, formData: FormData, ame
     throw new Error('Name and address are required.')
   }
 
-  const { error: venueError } = await supabase
+  const { error: venueError } = await (supabase as any)
     .from('venues')
     .update({
       name,
