@@ -3,9 +3,8 @@
 import { createClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { SportType } from '@actra/shared'
 
-export async function createVenueAction(formData: FormData, amenities: string[], categories: SportType[], pricing: { hourlyRate: number }) {
+export async function createVenueAction(payload: any) {
   const supabase = createClient()
   
   const { data: userData, error: userError } = await supabase.auth.getUser()
@@ -13,32 +12,30 @@ export async function createVenueAction(formData: FormData, amenities: string[],
     throw new Error('Unauthorized')
   }
 
-  const name = formData.get('name') as string
-  const address = formData.get('address') as string
-  const opening_time = (formData.get('opening_time') as string) || '08:00:00'
-  const closing_time = (formData.get('closing_time') as string) || '22:00:00'
-  const contact_phone = formData.get('contact_phone') as string
-  const contact_email = formData.get('contact_email') as string
-  
-  // Validate
-  if (!name || !address || categories.length === 0) {
-    throw new Error('Name, address, and at least one category are required.')
+  if (!payload.name || !payload.address) {
+    throw new Error('Name and address are required.')
   }
 
-  // Create Venue
+  let location = null
+  if (payload.lat && payload.lng) {
+    location = `POINT(${payload.lng} ${payload.lat})`
+  }
+
   const { data: venue, error: venueError } = await (supabase as any)
     .from('venues')
     .insert({
-      name,
-      address,
+      name: payload.name,
+      description: payload.description,
+      address: payload.address,
+      location,
+      images: payload.images || [],
       owner_id: userData.user.id,
-      amenities,
-      opening_time,
-      closing_time,
-      contact_phone,
-      contact_email,
-      status: 'approved', // Or pending, based on logic
-      images: []
+      status: payload.status || 'pending',
+      amenities: payload.amenities || [],
+      opening_time: payload.opening_time || '08:00:00',
+      closing_time: payload.closing_time || '22:00:00',
+      contact_phone: payload.contact_phone,
+      contact_email: payload.contact_email,
     })
     .select()
     .single()
@@ -47,16 +44,16 @@ export async function createVenueAction(formData: FormData, amenities: string[],
     throw new Error(venueError.message)
   }
 
-  // Create primary court for each category
-  if (venue) {
-    const courtsToInsert = categories.map((cat, index) => ({
+  if (venue && payload.courts && payload.courts.length > 0) {
+    const courtsToInsert = payload.courts.map((court: any) => ({
       venue_id: venue.id,
-      name: `Main ${cat} Court`,
-      sport_type: cat,
-      base_price: pricing.hourlyRate || 0,
-      capacity: 10,
-      is_indoor: false,
-      is_active: true
+      name: court.name,
+      sport_type: court.sport_type,
+      base_price: court.base_price,
+      capacity: court.capacity,
+      is_indoor: court.is_indoor,
+      is_active: court.is_active,
+      description: court.description
     }))
 
     const { error: courtsError } = await (supabase as any)
@@ -72,30 +69,32 @@ export async function createVenueAction(formData: FormData, amenities: string[],
   redirect(`/owner/venues/${venue.id}`)
 }
 
-export async function updateVenueAction(venueId: string, formData: FormData, amenities: string[], categories: SportType[], pricing: { hourlyRate: number }) {
+export async function updateVenueAction(venueId: string, payload: any) {
   const supabase = createClient()
-  
-  const name = formData.get('name') as string
-  const address = formData.get('address') as string
-  const opening_time = (formData.get('opening_time') as string) || '08:00:00'
-  const closing_time = (formData.get('closing_time') as string) || '22:00:00'
-  const contact_phone = formData.get('contact_phone') as string
-  const contact_email = formData.get('contact_email') as string
 
-  if (!name || !address) {
+  if (!payload.name || !payload.address) {
     throw new Error('Name and address are required.')
+  }
+
+  let location = null
+  if (payload.lat && payload.lng) {
+    location = `POINT(${payload.lng} ${payload.lat})`
   }
 
   const { error: venueError } = await (supabase as any)
     .from('venues')
     .update({
-      name,
-      address,
-      amenities,
-      opening_time,
-      closing_time,
-      contact_phone,
-      contact_email,
+      name: payload.name,
+      description: payload.description,
+      address: payload.address,
+      location,
+      images: payload.images || [],
+      status: payload.status,
+      amenities: payload.amenities || [],
+      opening_time: payload.opening_time || '08:00:00',
+      closing_time: payload.closing_time || '22:00:00',
+      contact_phone: payload.contact_phone,
+      contact_email: payload.contact_email,
     })
     .eq('id', venueId)
 
@@ -103,7 +102,28 @@ export async function updateVenueAction(venueId: string, formData: FormData, ame
     throw new Error(venueError.message)
   }
 
-  // We could update courts here as well, but for simplicity we'll focus on venue data.
+  if (payload.courts) {
+    for (const court of payload.courts) {
+      const courtData = {
+        name: court.name,
+        sport_type: court.sport_type,
+        base_price: court.base_price,
+        capacity: court.capacity,
+        is_indoor: court.is_indoor,
+        is_active: court.is_active,
+        description: court.description,
+        venue_id: venueId
+      }
+
+      if (court.id) {
+        const { error: courtError } = await (supabase as any).from('courts').update(courtData).eq('id', court.id)
+        if (courtError) console.error('Error updating court:', courtError)
+      } else {
+        const { error: courtError } = await (supabase as any).from('courts').insert(courtData)
+        if (courtError) console.error('Error inserting court:', courtError)
+      }
+    }
+  }
 
   revalidatePath(`/owner/venues/${venueId}`)
   revalidatePath('/owner/venues')
