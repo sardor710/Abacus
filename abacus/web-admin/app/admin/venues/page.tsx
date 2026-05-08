@@ -35,14 +35,62 @@ export default function AdminVenuesPage() {
   const [showCreateForm, setShowCreateForm] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
+  const defaultCourt = {
+    name: 'Main Court',
+    sport_type: 'football',
+    base_price: '',
+    capacity: 10,
+    is_indoor: false,
+    is_active: true,
+    description: ''
+  }
+
   // Form State
   const [newVenue, setNewVenue] = useState({
     name: '',
     address: '',
-    sport_type: 'football',
-    base_price: '',
-    manager_id: ''
+    description: '',
+    lat: '',
+    lng: '',
+    images: [] as string[],
+    manager_id: '',
+    courts: [defaultCourt]
   })
+  const [newImage, setNewImage] = useState('')
+
+  const addCourt = () => {
+    setNewVenue(prev => ({
+      ...prev,
+      courts: [...prev.courts, { ...defaultCourt, name: `Court ${prev.courts.length + 1}` }]
+    }))
+  }
+
+  const removeCourt = (index: number) => {
+    setNewVenue(prev => ({
+      ...prev,
+      courts: prev.courts.filter((_, i) => i !== index)
+    }))
+  }
+
+  const updateCourt = (index: number, field: string, value: any) => {
+    const updatedCourts = [...newVenue.courts]
+    updatedCourts[index] = { ...updatedCourts[index], [field]: value }
+    setNewVenue(prev => ({ ...prev, courts: updatedCourts }))
+  }
+
+  const addImage = () => {
+    if (newImage.trim()) {
+      setNewVenue(prev => ({ ...prev, images: [...prev.images, newImage.trim()] }))
+      setNewImage('')
+    }
+  }
+
+  const removeImage = (index: number) => {
+    setNewVenue(prev => ({
+      ...prev,
+      images: prev.images.filter((_, i) => i !== index)
+    }))
+  }
 
   const supabase = createClient()
 
@@ -100,7 +148,7 @@ export default function AdminVenuesPage() {
       
       toast.success('Venue created successfully!')
       setShowCreateForm(false)
-      setNewVenue({ name: '', address: '', sport_type: 'football', base_price: '', manager_id: '' })
+      setNewVenue({ name: '', address: '', description: '', lat: '', lng: '', images: [], manager_id: '', courts: [defaultCourt] })
       fetchVenues()
     } catch (err: any) {
       toast.error(err.message || 'Failed to create venue')
@@ -185,23 +233,46 @@ export default function AdminVenuesPage() {
                 <Input required value={newVenue.address} onChange={(e) => setNewVenue({...newVenue, address: e.target.value})} placeholder="e.g. 123 Main St, Tashkent" />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium">Primary Sport</label>
-                <Select value={newVenue.sport_type} onValueChange={(v) => setNewVenue({...newVenue, sport_type: v})}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select sport" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="football">Football</SelectItem>
-                    <SelectItem value="basketball">Basketball</SelectItem>
-                    <SelectItem value="tennis">Tennis</SelectItem>
-                    <SelectItem value="volleyball">Volleyball</SelectItem>
-                    <SelectItem value="padel">Padel</SelectItem>
-                  </SelectContent>
-                </Select>
+                <label className="text-sm font-medium">Description</label>
+                <Input value={newVenue.description} onChange={(e) => setNewVenue({...newVenue, description: e.target.value})} placeholder="Describe the venue" />
               </div>
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Hourly Rate (UZS/USD)</label>
-                <Input required type="number" value={newVenue.base_price} onChange={(e) => setNewVenue({...newVenue, base_price: e.target.value})} placeholder="e.g. 50000" />
+              <div className="space-y-2 flex gap-2">
+                <div className="flex-1">
+                  <label className="text-sm font-medium">Latitude</label>
+                  <Input type="number" step="any" value={newVenue.lat} onChange={(e) => setNewVenue({...newVenue, lat: e.target.value})} placeholder="e.g. 41.2995" />
+                </div>
+                <div className="flex-1">
+                  <label className="text-sm font-medium">Longitude</label>
+                  <Input type="number" step="any" value={newVenue.lng} onChange={(e) => setNewVenue({...newVenue, lng: e.target.value})} placeholder="e.g. 69.2401" />
+                </div>
+              </div>
+              <div className="col-span-1 md:col-span-2 space-y-4">
+                <div className="flex items-center justify-between">
+                  <label className="text-sm font-medium">Courts</label>
+                  <Button type="button" size="sm" variant="outline" onClick={addCourt}><Plus className="h-4 w-4 mr-1"/> Add Court</Button>
+                </div>
+                {newVenue.courts.map((court, index) => (
+                  <div key={index} className="grid grid-cols-1 sm:grid-cols-4 gap-2 border p-2 rounded relative">
+                    {newVenue.courts.length > 1 && (
+                      <Button type="button" variant="ghost" size="icon" className="absolute top-1 right-1 h-6 w-6 text-red-500" onClick={() => removeCourt(index)}>
+                        <X className="h-4 w-4" />
+                      </Button>
+                    )}
+                    <Input required value={court.name} onChange={e => updateCourt(index, 'name', e.target.value)} placeholder="Court Name" />
+                    <Select value={court.sport_type} onValueChange={v => updateCourt(index, 'sport_type', v)}>
+                      <SelectTrigger><SelectValue placeholder="Sport" /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="football">Football</SelectItem>
+                        <SelectItem value="basketball">Basketball</SelectItem>
+                        <SelectItem value="tennis">Tennis</SelectItem>
+                        <SelectItem value="volleyball">Volleyball</SelectItem>
+                        <SelectItem value="padel">Padel</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <Input required type="number" value={court.base_price} onChange={e => updateCourt(index, 'base_price', Number(e.target.value))} placeholder="Base Price" />
+                    <Input required type="number" value={court.capacity} onChange={e => updateCourt(index, 'capacity', Number(e.target.value))} placeholder="Capacity" />
+                  </div>
+                ))}
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">Venue Owner</label>
