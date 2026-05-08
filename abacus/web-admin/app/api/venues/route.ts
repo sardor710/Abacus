@@ -22,10 +22,15 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json()
-    const { name, address, sport_type, base_price, manager_id } = body
+    const { name, address, manager_id, description, lat, lng, images, courts } = body
 
-    if (!name || !address || !sport_type || !base_price) {
+    if (!name || !address) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
+    }
+
+    let location = null
+    if (lat && lng) {
+      location = `POINT(${lng} ${lat})`
     }
 
     // 1. Create venue
@@ -33,6 +38,9 @@ export async function POST(req: Request) {
       .insert({
         name,
         address,
+        description,
+        location,
+        images: images || [],
         owner_id: manager_id || user.id, // assign owner/manager or fallback to admin
         status: 'approved', // auto-approve admin creations
       })
@@ -41,17 +49,23 @@ export async function POST(req: Request) {
 
     if (venueError) throw venueError
 
-    // 2. Create court for the hourly rate and sport type
-    const { error: courtError } = await (supabase.from('courts') as any)
-      .insert({
+    // 2. Create courts
+    if (courts && courts.length > 0) {
+      const courtsToInsert = courts.map((court: any) => ({
         venue_id: venue.id,
-        name: 'Main Court',
-        sport_type: sport_type,
-        base_price: parseFloat(base_price),
-        capacity: 10,
-      })
+        name: court.name,
+        sport_type: court.sport_type,
+        base_price: court.base_price ? parseFloat(court.base_price) : 0,
+        capacity: court.capacity || 10,
+        is_indoor: court.is_indoor || false,
+        is_active: court.is_active !== undefined ? court.is_active : true,
+        description: court.description
+      }))
 
-    if (courtError) throw courtError
+      const { error: courtError } = await (supabase.from('courts') as any).insert(courtsToInsert)
+
+      if (courtError) throw courtError
+    }
 
     return NextResponse.json({ success: true, venue })
   } catch (err: any) {
